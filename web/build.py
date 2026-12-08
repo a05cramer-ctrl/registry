@@ -11,7 +11,7 @@ W = pathlib.Path(__file__).resolve().parent
 ROOT = W.parent
 # Where the site will live. Relative now; set it to the live origin (no trailing slash) and rebuild
 # to make the og/twitter image URLs absolute.
-BASE = ''
+BASE = 'https://useregistry.fun'
 
 FONTS = [('Grotesk', 500, 'space-grotesk-latin-500-normal'), ('Grotesk', 700, 'space-grotesk-latin-700-normal'),
          ('Mono', 500, 'geist-mono-latin-500-normal')]

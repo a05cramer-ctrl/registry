@@ -1,1 +1,1 @@
-window.REGISTRY_CFG={NAME:"REGISTRY",TICKER:"REGISTRY",CA:"",CHAIN:"solana",PAD:"pump.fun",X:"",BUY:"",CHART:""};
+window.REGISTRY_CFG={NAME:"REGISTRY",TICKER:"REGISTRY",CA:"4V9jt1MC42WsXUsMwrhXL58ixTfjxzZdDLnXohy8pump",CHAIN:"solana",PAD:"pump.fun",X:"https://x.com/registrysol",BUY:"https://pump.fun/coin/4V9jt1MC42WsXUsMwrhXL58ixTfjxzZdDLnXohy8pump",CHART:"https://gmgn.ai/sol/token/4V9jt1MC42WsXUsMwrhXL58ixTfjxzZdDLnXohy8pump"};
