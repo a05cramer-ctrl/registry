@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>REGISTRY · Your coin's domain, live in 60 seconds</title>
+<meta name="description" content="Paste a pump.fun CA, pay with any bag. The domain is bought, pointed and live with a page for your coin.">
+<meta name="theme-color" content="#07070A">
+<meta property="og:title" content="REGISTRY · Your coin's domain, live in 60 seconds">
+<meta property="og:description" content="Paste a CA, pay with any bag. The domain is bought, pointed and live.">
+<meta property="og:image" content="@BASE@/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="@BASE@/og.jpg">
+<link rel="icon" type="image/png" href="/favicon-64.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script src="/config.js"></script>
+<style>
+/*@FONTS@*/
+:root{--bg:#07070A;--s1:#111116;--s2:#16161C;--line:#23232B;--line2:#2E2E38;--t:#FFFFFF;--t2:#C9C9D2;--m:#8C8C99;--a:#FF3D8B;--a2:#FF6BA8;
+  --sans:'Grotesk',system-ui,-apple-system,sans-serif;--mono:'Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--w:1120px}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--t);font:500 16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--a);color:#07070A}
+.wrap{width:min(var(--w),100% - 40px);margin:0 auto}
+.mono{font-family:var(--mono)}
+.pink{color:var(--a)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:20;background:rgba(7,7,10,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .2s}
+nav.sc{border-bottom-color:var(--line)}
+.nv{height:64px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em;font-size:15px}
+.logo svg{height:22px;width:auto;display:block}
+.nl{display:flex;gap:24px;margin-left:auto;align-items:center;font-size:14px;color:var(--m)}
+.nl a:hover{color:var(--t)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line2);background:var(--s2);color:var(--t);font-weight:500;font-size:14px;white-space:nowrap;transition:border-color .15s,background .15s}
+.btn:hover{border-color:#44444F}
+.btn.pk{background:var(--a);border-color:var(--a);color:#07070A;font-weight:700}
+.btn.pk:hover{background:var(--a2);border-color:var(--a2)}
+.btn[disabled]{opacity:.45;cursor:default}
+#wal{font-family:var(--mono);font-size:13px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:92px 0 40px;text-align:center}
+.hero::before{content:"";position:absolute;left:50%;top:40px;width:min(900px,100%);height:420px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,61,139,.10),rgba(255,61,139,0));pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 13px var(--mono);color:var(--m);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;background:var(--s1)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 0 4px rgba(255,61,139,.15)}
+h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:700;margin:26px auto 0;max-width:14ch}
+h1 span{color:var(--m)}
+.sub{font-size:clamp(17px,1.6vw,20px);color:var(--t2);margin:22px auto 0;max-width:40ch}
+
+/* the address bar */
+.barw{position:relative;width:min(760px,100%);margin:44px auto 0}
+#bar{display:flex;align-items:center;height:68px;background:var(--s1);border:1px solid var(--line2);border-radius:16px;padding:0 8px 0 0;transition:border-color .15s,box-shadow .15s}
+#bar:focus-within{border-color:#4A4A57;box-shadow:0 0 0 4px rgba(255,61,139,.10)}
+.slot{width:56px;flex:none;display:grid;place-items:center;height:100%}
+.slot svg{height:16px;width:auto;opacity:.32}
+.pre{font:500 16px var(--mono);color:var(--m);flex:none}
+.qw{flex:1;min-width:0;height:100%;position:relative;display:flex}
+#q{flex:1;min-width:0;width:100%;height:100%;background:none;border:0;outline:0;color:var(--t);font:500 17px var(--mono);padding:0 10px 0 2px}
+#ql{position:absolute;left:2px;top:50%;transform:translateY(-50%);font:500 17px var(--mono);color:#5D5D69;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100% - 12px)}
+.qw.has #ql{display:none}
+#ql .sm{display:none}
+#go{height:50px;padding:0 22px;border-radius:11px;font-size:15px}
+.hint{margin-top:14px;font:500 13px var(--mono);color:var(--m);min-height:20px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
+.hint span{white-space:nowrap}
+.hint b{color:var(--t2);font-weight:500}
+#note{margin:16px auto 0;width:min(760px,100%);font:500 14px var(--mono);color:var(--t2);background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:left}
+#note.err{border-color:rgba(255,61,139,.4)}
+
+/* coin + results */
+#out{width:min(760px,100%);margin:18px auto 0;text-align:left}
+.coin{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);margin-bottom:12px}
+.coin img,.coin .ph{width:44px;height:44px;border-radius:10px;object-fit:cover;background:var(--s2);flex:none}
+.coin .ph{display:grid;place-items:center;font-weight:700;color:var(--a)}
+.coin b{font-size:17px;display:block;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin small{font:500 12px var(--mono);color:var(--m);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin>div{min-width:0}
+.list{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--s1)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:16px;padding:0 10px 0 18px;min-height:62px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .d{font:500 17px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .d em{font-style:normal;color:var(--m)}
+.row .p{text-align:right;font:500 14px var(--mono);color:var(--t2);white-space:nowrap}
+.row .p small{display:block;color:var(--m);font-size:12px}
+.row.tk .d{color:#5D5D69}.row.tk .d em{color:#45454F}
+.tag{font:500 12px var(--mono);color:var(--m);border:1px solid var(--line2);border-radius:999px;padding:3px 10px}
+.row .btn{height:36px}
+.row.on{background:var(--s2)}
+.row.on .btn{background:var(--a);border-color:var(--a);color:#07070A;font-weight:700}
+
+/* checkout */
+.co{border-top:1px solid var(--line);background:#0C0C10;padding:18px}
+.co h3{font:500 12px var(--mono);color:var(--m);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.payw{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line2);background:var(--s1);font:500 14px var(--mono);max-width:100%}
+.chip img{width:20px;height:20px;border-radius:50%}
+.chip.on{border-color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cof{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px;flex-wrap:wrap}
+.cof .tot{font:500 14px var(--mono);color:var(--t2)}
+.cof .tot b{color:var(--t);font-size:18px;font-weight:500}
+.cof .btn{height:46px;padding:0 22px;font-size:15px}
+.ttl{font:500 12px var(--mono);color:var(--m);margin-top:10px}
+
+/* status steps */
+.steps{list-style:none;display:grid;gap:2px}
+.steps li{display:flex;align-items:center;gap:12px;font:500 15px var(--mono);color:#5D5D69;padding:9px 0}
+.steps li i{width:20px;height:20px;border-radius:50%;border:1.5px solid #3A3A45;flex:none;display:grid;place-items:center}
+.steps li.now{color:var(--t)}
+.steps li.now i{border-color:var(--a);border-top-color:transparent;animation:sp 0.9s linear infinite}
+.steps li.ok{color:var(--t2)}
+.steps li.ok i{border-color:var(--a);background:var(--a)}
+.steps li.ok i::after{content:"";width:8px;height:4px;border:2px solid #07070A;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+@keyframes sp{to{transform:rotate(360deg)}}
+.live{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid rgba(255,61,139,.45);background:rgba(255,61,139,.06);border-radius:12px;padding:14px 16px;flex-wrap:wrap}
+.live a.d{font:500 18px var(--mono)}
+.msg{margin-top:12px;font:500 14px var(--mono);color:var(--t2);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
+.msg.bad{border-color:rgba(255,61,139,.45)}
+.msg a{text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- sections ---------- */
+section{padding:96px 0 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+h2{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.05;font-weight:700}
+.kick{font:500 13px var(--mono);color:var(--a);margin-bottom:12px;display:block}
+.lead{color:var(--m);max-width:46ch}
+
+.recent{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rc{display:flex;align-items:center;gap:12px;border:1px solid var(--line);background:var(--s1);border-radius:14px;padding:14px;min-width:0;transition:border-color .15s}
+.rc:hover{border-color:var(--line2)}
+.rc img,.rc .ph{width:38px;height:38px;border-radius:9px;object-fit:cover;flex:none;background:var(--s2)}
+.rc .ph{display:grid;place-items:center;font-weight:700;color:var(--a);font-size:14px}
+.rc div{min-width:0}
+.rc b{display:block;font:500 15px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc small{display:block;font:500 12px var(--mono);color:var(--m);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.st{border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:26px 24px 28px;min-width:0}
+.st .n{font:500 13px var(--mono);color:var(--a)}
+.st h3{font-size:22px;letter-spacing:-.02em;margin:18px 0 8px;line-height:1.15}
+.st p{color:var(--m);font-size:15px}
+.st .demo{margin-top:22px;height:44px;border:1px solid var(--line2);border-radius:10px;display:flex;align-items:center;padding:0 12px;font:500 13px var(--mono);color:var(--t2);gap:8px;overflow:hidden;white-space:nowrap}
+.st .demo span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.st .demo i{width:6px;height:6px;border-radius:50%;background:var(--a);flex:none}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--s1)}
+.stat{padding:28px 26px;border-left:1px solid var(--line);min-width:0}
+.stat:first-child{border-left:0}
+.stat small{font:500 12px var(--mono);color:var(--m);text-transform:uppercase;letter-spacing:.08em}
+.stat b{display:block;font-size:clamp(30px,3.2vw,44px);letter-spacing:-.03em;margin-top:10px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stat span{font:500 13px var(--mono);color:var(--m)}
+
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:22px 2px;font-size:19px;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:500 22px var(--mono);color:var(--m);transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg);color:var(--a)}
+.faq p{color:var(--t2);padding:0 2px 24px;max-width:68ch}
+.faq p b{color:var(--t);font-weight:500}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+
+#ca{display:flex;align-items:center;gap:10px;margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:8px 8px 8px 14px;background:var(--s1);max-width:560px}
+#ca span{font:500 13px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+
+footer{margin-top:120px;border-top:1px solid var(--line);padding:36px 0 48px}
+.ft{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font:500 13px var(--mono);color:var(--m)}
+.ft a{color:var(--t2)}.ft a:hover{color:var(--t)}
+.fl{display:flex;gap:18px;flex-wrap:wrap}
+
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:50;background:var(--bg);pointer-events:none}
+#intro.clear{background:transparent}
+#ibar{position:absolute;display:flex;align-items:center;background:var(--s1);border:1px solid var(--line2);border-radius:16px;overflow:hidden}
+#itxt{font:500 17px var(--mono);color:var(--t);white-space:pre;display:flex;align-items:center;padding-left:58px}
+#icar{width:2px;height:24px;background:var(--a);margin-left:2px;border-radius:2px;flex:none}
+#imark{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#imark svg{display:block;width:100%;height:100%}
+#skip{position:fixed;right:20px;bottom:20px;z-index:51;font:500 12px var(--mono);color:var(--m);border:1px solid var(--line2);border-radius:8px;padding:7px 12px;background:var(--s1)}
+#skip:hover{color:var(--t)}
+
+/* the page builds in once the intro hands off (<= 600 ms in all) */
+.js .rv{opacity:0;transform:translateY(14px)}
+.js.ready .rv{opacity:1;transform:none;transition:opacity .26s ease-out,transform .32s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+.js.ready .rv.done{transition-delay:0ms}
+
+/* ---------- small screens ---------- */
+@media (max-width:900px){
+  .recent{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .how{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr;gap:12px}
+  .nl .hide{display:none}
+}
+@media (max-width:640px){
+  .nv{gap:12px}
+  .nl{gap:14px}
+  .hero{padding-top:56px}
+  #bar{height:60px;padding-right:6px}
+  .slot{width:40px}
+  .pre{display:none}
+  #q,#ql{font-size:15px;padding-left:0}
+  #ql{left:0}
+  #go{height:46px;padding:0 16px}
+  .row{grid-template-columns:minmax(0,1fr) auto;padding:12px 10px 12px 14px;gap:10px}
+  .row .p{grid-column:1;grid-row:2;text-align:left}
+  .row .p small{display:inline;margin-left:8px}
+  .row>.btn,.row>.tag{grid-column:2;grid-row:1/3}
+  .row .d{font-size:15px}
+  .recent{grid-template-columns:1fr}
+  .rc:nth-child(n+5){display:none}
+  #ql .lg{display:none}#ql .sm{display:inline}
+  .stats{grid-template-columns:1fr}
+  .stat{border-left:0;border-top:1px solid var(--line)}
+  .stat:first-child{border-top:0}
+  section{padding-top:72px}
+  .cof .btn{width:100%}
+  #itxt{font-size:15px;padding-left:42px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<script>document.body.classList.add('js')</script>
+
+<div id="intro" hidden>
+  <div id="ibar"><div id="itxt"><span id="ity"></span><span id="icar"></span></div></div>
+  <div id="imark"><svg viewBox="@MARKVIEW@" aria-hidden="true"><!--@MARK@--></svg></div>
+</div>
+<button id="skip" type="button" hidden>Skip</button>
+
+<nav id="nav"><div class="wrap nv">
+  <a class="logo" href="#top" aria-label="REGISTRY"><svg id="logo" viewBox="@MARKVIEW@" aria-hidden="true"><!--@MARK@--></svg><span>REGISTRY</span></a>
+  <div class="nl">
+    <a class="hide" href="#how">How it works</a>
+    <a class="hide" href="#faq">FAQ</a>
+    <a id="nx" href="#" target="_blank" rel="noopener" hidden>X</a>
+    <a id="nbuy" class="hide" href="#" target="_blank" rel="noopener" hidden>Buy $REGISTRY</a>
+    <button id="wal" class="btn" type="button">Connect</button>
+  </div>
+</div></nav>
+
+<main id="top">
+<div class="hero wrap">
+  <div class="rv" style="--d:0ms"><span class="eyebrow"><i></i>pump.fun CA → live .fun, .com, .xyz</span></div>
+  <h1 class="rv" style="--d:60ms">Your coin's domain. <span>Live in 60 seconds.</span></h1>
+  <p class="sub rv" style="--d:120ms">Paste a CA, pay with any bag. The domain is bought, pointed and live.</p>
+
+  <form class="barw" id="form" autocomplete="off">
+    <div id="bar">
+      <div class="slot"><svg viewBox="@MARKVIEW@" aria-hidden="true"><!--@MARK@--></svg></div>
+      <span class="pre">https://</span>
+      <span class="qw"><input id="q" name="q" spellcheck="false" autocapitalize="off" enterkeyhint="search" aria-label="Paste a CA or type a name"><label for="q" id="ql">paste a CA <span class="lg">or type a name</span><span class="sm">or a name</span></label></span>
+      <button id="go" class="btn pk" type="submit">Search</button>
+    </div>
+    <div class="hint rv" style="--d:180ms" id="hint"></div>
+  </form>
+  <div id="note" hidden></div>
+  <div id="out" hidden></div>
+</div>
+
+<section id="recentS" hidden><div class="wrap">
+  <div class="sh rv" style="--d:240ms"><div><span class="kick">live</span><h2>Recently registered</h2></div><p class="lead">Every domain bought here, the moment it goes live.</p></div>
+  <div class="recent rv" style="--d:280ms" id="recent"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sh rv" style="--d:240ms"><div><span class="kick">how it works</span><h2>Three steps. One signature.</h2></div></div>
+  <div class="how">
+    <div class="st rv" style="--d:300ms"><span class="n">01</span><h3>Paste the CA</h3><p>We read the coin's name, ticker and image, and check a dozen domains for it at once.</p><div class="demo"><i></i><span>pondking.fun · usepondking.fun · pondkingcoin.fun</span></div></div>
+    <div class="st rv" style="--d:340ms"><span class="n">02</span><h3>Pay with any bag</h3><p>SOL, or any token in your wallet: it's swapped through Jupiter inside the same Phantom transaction.</p><div class="demo"><i></i><span>1 signature · SOL or any SPL token</span></div></div>
+    <div class="st rv" style="--d:380ms"><span class="n">03</span><h3>It's live</h3><p>The domain is registered, DNS is pointed and a page for your coin is serving: PFP, CA, chart, links.</p><div class="demo"><i></i><span>registered → pointed → live</span></div></div>
+  </div>
+</div></section>
+
+<section id="stats"><div class="wrap">
+  <div class="sh rv" style="--d:240ms"><div><span class="kick">on chain</span><h2>Live numbers</h2></div><p class="lead">Counted as orders go live. The service margin buys $REGISTRY every hour, and it's burned.</p></div>
+  <div class="stats rv" style="--d:300ms">
+    <div class="stat"><small>Domains live</small><b id="sSold">–</b><span>registered here</span></div>
+    <div class="stat"><small>SOL paid in</small><b id="sSol">–</b><span id="sUsd">to the treasury</span></div>
+    <div class="stat"><small>$REGISTRY burned</small><b id="sBurn">–</b><span>bought back hourly</span></div>
+  </div>
+  <div id="ca" hidden><span class="mono" id="caText"></span><button id="caCopy" class="btn" type="button">Copy CA</button></div>
+</div></section>
+
+<section id="faq"><div class="wrap fgrid">
+  <div class="rv" style="--d:240ms"><span class="kick">faq</span><h2>The fine print, plainly.</h2></div>
+  <div class="faq rv" style="--d:300ms">
+    <details open><summary>Who owns the domain?</summary><p>It's registered through REGISTRY's <a href="https://porkbun.com" target="_blank" rel="noopener">Porkbun</a> account for you, with WHOIS privacy on. The wallet that paid is the owner on our side: it's the only wallet that can edit the page. If you want the domain in your own registrar account, ask and we start a transfer out (registries allow that 60 days after registration).</p></details>
+    <details><summary>What does it cost?</summary><p>The registrar's first-year price plus a flat <b id="fee">$4</b> service fee, shown as one total in SOL before you sign. Only domains up to $25 for the first year are offered; premium names are left out.</p></details>
+    <details><summary>Does it renew?</summary><p><b>1 year included.</b> Renewal isn't automatic yet. Each result shows the registrar's renewal price so you know what year two costs.</p></details>
+    <details><summary>What if it fails after I paid?</summary><p>If the registrar refuses the order (someone took the name a second earlier, or it can't be registered automatically), the order is marked refund queued and the SOL you paid is sent back to the same wallet within minutes. If you paid with a bag, you get SOL back.</p></details>
+    <details><summary>What's on the page?</summary><p>The coin's real data: PFP, name, ticker, CA with copy, buy on pump.fun, a live chart, price and market cap, and the X, Telegram and website links the coin lists. The owner can change the headline, text and links by signing with the paying wallet.</p></details>
+    <details><summary>Which endings?</summary><p id="tlds">.fun, .xyz, .lol, .wtf, .com, .meme, .gg and more, whatever is free and under the cap.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap ft">
+  <div>REGISTRY · domains by <a href="https://porkbun.com" target="_blank" rel="noopener">Porkbun</a> · hosting by <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a> · swaps by <a href="https://jup.ag" target="_blank" rel="noopener">Jupiter</a> · coin data by <a href="https://dexscreener.com" target="_blank" rel="noopener">DexScreener</a></div>
+  <div class="fl" id="flinks"></div>
+</div></footer>
+
+<script>
+/* intro: an empty address bar with a blinking pink caret; a coin domain types itself and the caret
+   snaps into the pink dot; the "R." in the bar's favicon slot is pulled out and flies into the nav
+   logo while the bar turns into the real search input, in place */
+(function(){
+  const intro=document.getElementById('intro'),skip=document.getElementById('skip'),logo=document.getElementById('logo');
+  const ibar=document.getElementById('ibar'),ity=document.getElementById('ity'),icar=document.getElementById('icar'),imark=document.getElementById('imark');
+  const bar=document.getElementById('bar'),slot=bar.querySelector('.slot svg');
+  const done=()=>{if(window.__rgDone)return;window.__rgDone=1;logo.style.visibility='';slot.style.visibility='';intro.hidden=true;skip.hidden=true;document.body.classList.add('ready');try{sessionStorage.setItem('rg.intro','1')}catch(e){}};
+  window.__rgFinish=done;
+  let seen=false;try{seen=sessionStorage.getItem('rg.intro')==='1'}catch(e){}
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(seen||rm){done();return}
+  intro.hidden=false;skip.hidden=false;logo.style.visibility='hidden';slot.style.visibility='hidden';
+  const RATIO=@MARKRATIO@, WORD='pondking.fun';
+  const cl=t=>t<0?0:t>1?1:t, eo=t=>1-Math.pow(1-cl(t),3), eio=t=>{t=cl(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+  const back=t=>{t=cl(t);const c=1.9;return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+  let R=null;
+  const measure=()=>{const b=bar.getBoundingClientRect(),s=slot.getBoundingClientRect(),l=logo.getBoundingClientRect();R={b,s,l}};
+  const T=2.4,HAND=1.55;
+  function frame(t){
+    if(!R)measure();
+    const {b,s,l}=R;
+    /* the bar: exactly over the real search bar */
+    ibar.style.left=b.left+'px';ibar.style.top=b.top+'px';ibar.style.width=b.width+'px';ibar.style.height=b.height+'px';
+    const inA=0.6+0.4*eo(t/0.22);
+    ibar.style.opacity=t<HAND?inA:1-cl((t-HAND)/0.2);
+    ibar.style.transform=t<0.22?'scale('+(0.97+0.03*inA)+')':'';
+    const hand=t>=HAND;
+    intro.classList.toggle('clear',hand);
+    if(hand&&!window.__rgReveal){window.__rgReveal=1;document.body.classList.add('ready')}
+    /* beat 1: the caret blinks; beat 2: the domain types itself (0.5 -> 1.18 s) */
+    const n=Math.round(cl((t-0.5)/0.68)*WORD.length);
+    ity.textContent=WORD.slice(0,n);
+    let cw=2,ch=24,cr=2,cop=1;
+    if(t<0.5)cop=(Math.floor(t/0.26)%2)?0.15:1;
+    /* the caret snaps into the pink dot at the end (1.22 -> 1.42 s) */
+    const sn=back((t-1.22)/0.2);
+    if(t>=1.22){cw=2+(10-2)*sn;ch=24+(10-24)*sn;cr=2+(5-2)*cl(sn);ity.parentNode.style.gap=''}
+    icar.style.width=cw+'px';icar.style.height=ch+'px';icar.style.borderRadius=cr+'px';icar.style.opacity=cop;
+    icar.style.marginLeft=(t>=1.22?2+4*cl(sn):2)+'px';icar.style.alignSelf=t>=1.22?'':'';
+    icar.style.transform=t>=1.22?'translateY('+(5*cl(sn))+'px)':'';
+    /* beat 3: the mark is pulled out of the slot (1.42 -> 1.6) and flies to the nav logo (-> 2.3) */
+    const sh=s.height,sw=sh*RATIO;
+    const sx=s.left,sy=s.top;
+    const lift=eo((t-1.42)/0.18);
+    const f=eio((t-1.6)/0.7);
+    const big=1+0.5*lift*(1-f);
+    const hx=sx+(l.left-sx)*f-(sw*(big-1))/2*(1-f), hy=sy-14*lift*(1-f)+(l.top-sy)*f-(sh*(big-1))/2*(1-f);
+    const scale=(sh+(l.height-sh)*f)*big;
+    imark.style.width=(scale*RATIO)+'px';imark.style.height=scale+'px';
+    imark.style.transform='translate('+hx+'px,'+hy+'px)';
+    imark.style.opacity=t<0.22?inA:1;
+  }
+  let t0=null,raf=0;
+  const loop=now=>{if(window.__rgStop)return;if(t0===null)t0=now;const t=(now-t0)/1000;frame(Math.min(t,T));if(t<T)raf=requestAnimationFrame(loop);else done()};
+  window.__rgFrame=frame;
+  frame(0);
+  (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,400))]):Promise.resolve()).then(()=>{measure();raf=requestAnimationFrame(loop)});
+  const stop=()=>{cancelAnimationFrame(raf);window.__rgStop=1;done()};
+  skip.addEventListener('click',stop);['keydown','wheel','touchstart','pointerdown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
+  addEventListener('resize',()=>{measure()});
+})();
+</script>
+
+<script type="module">
+const $=id=>document.getElementById(id);
+const CFG=window.REGISTRY_CFG||{};
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const okUrl=u=>typeof u==='string'&&/^https:\/\//.test(u);
+const MINT=/^[1-9A-HJ-NP-Za-km-z]{32,44}$/;
+
+/* ---- links from config.js: hidden while empty ---- */
+(function(){
+  const set=(el,url,label)=>{if(okUrl(url)){el.href=url;el.hidden=false;if(label)el.textContent=label}};
+  set($('nx'),CFG.X);set($('nbuy'),CFG.BUY,'Buy $'+(CFG.TICKER||'REGISTRY'));
+  const fl=$('flinks');const add=(url,t)=>{if(okUrl(url)){const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=t;fl.appendChild(a)}};
+  add(CFG.X,'X');add(CFG.BUY,CFG.PAD||'pump.fun');add(CFG.CHART,'Chart');
+  if(typeof CFG.CA==='string'&&MINT.test(CFG.CA)){$('caText').textContent=CFG.CA;$('ca').hidden=false;
+    $('caCopy').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText(CFG.CA).then(()=>{$('caCopy').textContent='Copied';setTimeout(()=>$('caCopy').textContent='Copy CA',1400)})}}
+})();
+$('q').addEventListener('input',()=>$('q').parentNode.classList.toggle('has',!!$('q').value));
+addEventListener('scroll',()=>$('nav').classList.toggle('sc',scrollY>8),{passive:true});
+
+let R=null;
+try{R=await import('/registry.js')}catch(e){console.warn('engine not loaded')}
+
+const usd=c=>'$'+(Number(c)/100).toFixed(2);
+const sol=l=>R?R.fmt.sol(l):(Number(l)/1e9).toFixed(4);
+const splitD=d=>{const i=d.lastIndexOf('.');return esc(d.slice(0,i))+'<em>'+esc(d.slice(i))+'</em>'};
+let OPEN=null; /* null = unknown, false = not configured */
+
+function note(text,bad){const n=$('note');if(!text){n.hidden=true;return}n.textContent=text;n.className=bad?'err':'';n.hidden=false}
+const CALM='Search opens shortly. Domains go on sale here as soon as the registrar link is switched on.';
+
+/* ---- "from $X" before any search ---- */
+if(R){R.api.prices().then(p=>{
+  OPEN=!!p.open;
+  const f=(p.from||[]).slice(0,4);
+  if(f.length)$('hint').innerHTML=f.map(x=>'<span><b>.'+esc(x.tld)+'</b> from '+usd(x.usd_cents)+'</span>').join('');
+  if(p.from&&p.from.length)$('tlds').textContent=p.from.map(x=>'.'+x.tld).join(', ')+'. Whatever is free and under the cap is offered.';
+  if(!OPEN)note(CALM);
+}).catch(()=>{})}
+
+/* ---- wallet ---- */
+let ME=null;
+const short=a=>a.slice(0,4)+'…'+a.slice(-4);
+function showWallet(){$('wal').textContent=ME?short(ME):'Connect';}
+async function connectWallet(){
+  if(!R)throw new Error('The page engine did not load. Reload the page.');
+  try{ME=await R.connect()}catch(e){
+    if(e.message==='NO_PHANTOM'){location.href='https://phantom.app/ul/browse/'+encodeURIComponent(location.href)+'?ref='+encodeURIComponent(location.origin);throw new Error('Open this page in Phantom.')}
+    throw e}
+  showWallet();return ME;
+}
+$('wal').onclick=()=>connectWallet().catch(()=>{});
+if(R&&R.provider())R.connect({silent:true}).then(a=>{ME=a;showWallet()}).catch(()=>{});
+
+/* ---- search ---- */
+let S=null; /* { coin, results, ca } */
+let SEL=null; /* selected domain */
+let BAGS=null, PAYWITH=null; /* null = SOL */
+let Q=null, QT=0;
+
+$('form').onsubmit=async e=>{
+  e.preventDefault();
+  const q=$('q').value.trim();
+  if(!q)return $('q').focus();
+  if(!R){note('The page engine did not load. Reload the page.',true);return}
+  if(OPEN===false){note(CALM);return}
+  if(BUSY)return;
+  $('go').disabled=true;$('go').textContent='Checking…';note('');
+  try{
+    const r=await R.api.search(q);
+    S={coin:r.coin,results:r.results,ca:MINT.test(q)?q:null};SEL=null;Q=null;LOCK=false;
+    render();
+  }catch(err){
+    $('out').hidden=true;
+    if(err.code==='not configured'||err.status===503)note(CALM);else note(err.message,true);
+  }finally{$('go').disabled=false;$('go').textContent='Search'}
+};
+
+function render(){
+  const o=$('out');
+  if(!S){o.hidden=true;return}
+  let h='';
+  const c=S.coin;
+  if(c)h+='<div class="coin">'+(okUrl(c.image)?'<img src="'+esc(c.image)+'" alt="" referrerpolicy="no-referrer">':'<div class="ph">'+esc((c.ticker||'?').slice(0,2))+'</div>')+
+    '<div><b>'+esc(c.name)+' <span class="pink">$'+esc(c.ticker)+'</span></b><small>'+esc(c.ca)+'</small></div></div>';
+  h+='<div class="list">';
+  if(!S.results.length)h+='<div class="row"><span class="d">No free domains under the cap for this one. Try a name.</span></div>';
+  for(const r of S.results){
+    const on=SEL===r.domain;
+    if(r.status==='available'){
+      h+='<div class="row'+(on?' on':'')+'" data-d="'+esc(r.domain)+'"><span class="d">'+splitD(r.domain)+'</span><span class="p">'+(r.lamports?sol(r.lamports)+' SOL':'')+'<small>'+usd(r.usd_cents)+'</small></span><button class="btn" type="button" data-pick="'+esc(r.domain)+'">'+(on?'Selected':'Select')+'</button></div>';
+      if(on)h+=checkout(r);
+    }else if(r.status==='taken'){
+      h+='<div class="row tk"><span class="d">'+splitD(r.domain)+'</span><span class="p"></span><span class="tag">taken</span></div>';
+    }else{
+      h+='<div class="row tk"><span class="d">'+splitD(r.domain)+'</span><span class="p"></span><button class="btn" type="button" data-retry="1">Retry</button></div>';
+    }
+  }
+  h+='</div>';
+  o.innerHTML=h;o.hidden=false;
+  o.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{if(BUSY||LOCK)return;SEL=SEL===b.dataset.pick?null:b.dataset.pick;Q=null;PAYWITH=null;render();if(SEL&&ME&&!BAGS)loadBags()});
+  o.querySelectorAll('[data-retry]').forEach(b=>b.onclick=()=>$('form').requestSubmit());
+  wireCheckout();
+}
+
+function checkout(r){
+  let pw='<button class="chip'+(PAYWITH===null?' on':'')+'" type="button" data-pay="">◎ <span>SOL</span></button>';
+  if(BAGS)for(const b of BAGS.slice(0,12)){
+    pw+='<button class="chip'+(PAYWITH===b.mint?' on':'')+'" type="button" data-pay="'+esc(b.mint)+'">'+(okUrl(b.icon)?'<img src="'+esc(b.icon)+'" alt="">':'')+'<span>'+esc(b.symbol||short(b.mint))+'</span></button>';
+  }
+  const renew=r.renew_cents?' · renews at '+usd(r.renew_cents)+'/yr':'';
+  return '<div class="co" id="co"><h3>Pay with</h3><div class="payw">'+pw+(ME?'':'<span class="chip" style="color:var(--m);border-style:dashed">connect to pay with a bag</span>')+'</div>'+
+    '<div class="cof"><div class="tot">Total <b>'+(r.lamports?sol(r.lamports)+' SOL':usd(r.usd_cents))+'</b> &nbsp;'+usd(r.usd_cents)+' · 1 year included'+renew+'</div>'+
+    '<button class="btn pk" id="pay" type="button">'+(ME?'Buy '+esc(r.domain):'Connect Phantom')+'</button></div>'+
+    '<div class="ttl" id="ttl"></div><div id="flow"></div></div>';
+}
+
+function wireCheckout(){
+  const co=$('co');if(!co)return;
+  co.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>{if(BUSY||LOCK)return;PAYWITH=b.dataset.pay||null;render()});
+  $('pay').onclick=buy;
+}
+
+async function loadBags(){
+  try{BAGS=await R.bags(ME);render()}catch(e){BAGS=[]}
+}
+
+const STEPS=[['paying','Paying'],['confirming','Confirming payment'],['registering','Registering'],['dns','DNS'],['live','Live']];
+function steps(state){
+  const i=STEPS.findIndex(s=>s[0]===state);
+  return '<ul class="steps">'+STEPS.map((s,k)=>'<li class="'+(k<i||state==='live'?'ok':k===i?'now':'')+'"><i></i>'+s[1]+'</li>').join('')+'</ul>';
+}
+
+let BUSY=false,LOCK=false;
+async function buy(){
+  if(BUSY)return;
+  const flow=$('flow');
+  try{
+    if(!ME){await connectWallet();render();loadBags();return}
+    BUSY=true;$('pay').disabled=true;
+    const domain=SEL;
+    flow.innerHTML=steps('paying');
+    const q=await R.api.quote({domain,payer:ME,ca:S.ca});
+    Q=q;
+    const sig=await R.pay(q,ME,PAYWITH,st=>{if(st==='sign')$('ttl').textContent='Approve in Phantom…'});
+    LOCK=true;$('form').querySelector('#go').disabled=true;
+    $('ttl').textContent='';
+    const fin=await R.follow(q.token,sig,o=>show(o));
+    $('go').disabled=false;
+    if(!fin)show({state:'confirming',message:'Still confirming. This page keeps the order: refresh in a minute to see it.'});
+  }catch(err){
+    const m=String(err&&err.message||err);
+    const rejected=/reject|cancel|denied/i.test(m);
+    flow.innerHTML='<div class="msg'+(rejected?'':' bad')+'">'+esc(rejected?'Cancelled in Phantom. Nothing was sent.':m)+'</div>';
+    if($('pay'))$('pay').disabled=false;
+  }finally{BUSY=false}
+}
+
+function show(o){
+  const flow=$('flow');if(!flow)return;
+  let h='';
+  if(['confirming','registering','dns','live'].includes(o.state))h+=steps(o.state);
+  if(o.state==='live')h+='<div class="live"><a class="d" href="'+esc(o.url)+'" target="_blank" rel="noopener">'+esc(o.domain)+' ↗</a><a class="btn pk" href="'+esc(o.url)+'" target="_blank" rel="noopener">Open site</a></div><div class="msg">New domains can take a few minutes to resolve everywhere. Edit the page from its footer with this wallet.</div>';
+  if(o.message&&o.state!=='live')h+='<div class="msg'+(/refund|not/i.test(o.message)?' bad':'')+'">'+esc(o.message)+(o.refund_sig?' <a href="https://solscan.io/tx/'+esc(o.refund_sig)+'" target="_blank" rel="noopener">refund tx</a>':'')+'</div>';
+  if(o.sig)h+='<div class="ttl">payment <a href="https://solscan.io/tx/'+esc(o.sig)+'" target="_blank" rel="noopener" style="text-decoration:underline">'+esc(short(o.sig))+'</a></div>';
+  flow.innerHTML=h;
+  if($('pay'))$('pay').hidden=true;
+}
+
+/* quote countdown is server-side (2 min); the page asks for a fresh quote on every Buy */
+
+/* ---- stats + recent ---- */
+const fmtN=n=>R?R.fmt.num(n):String(n);
+async function stats(){
+  if(!R)return;
+  try{
+    const s=await R.api.stats();
+    if(s.domains_sold!=null)$('sSold').textContent=fmtN(s.domains_sold);
+    if(s.sol_collected!=null)$('sSol').textContent=s.sol_collected.toLocaleString('en-US',{maximumFractionDigits:2});
+    if(s.sol_collected!=null&&s.sol_usd)$('sUsd').textContent='≈ $'+fmtN(s.sol_collected*s.sol_usd)+' to the treasury';
+    if(s.registry_burned!=null)$('sBurn').textContent=fmtN(s.registry_burned);
+    const rc=(s.recent||[]).filter(x=>x&&x.domain);
+    if(rc.length){
+      $('recent').innerHTML=rc.map(x=>'<a class="rc" href="https://'+esc(x.domain)+'" target="_blank" rel="noopener">'+(okUrl(x.image)?'<img src="'+esc(x.image)+'" alt="" loading="lazy" referrerpolicy="no-referrer">':'<span class="ph">'+esc((x.ticker||x.domain).slice(0,2).toUpperCase())+'</span>')+'<div><b>'+esc(x.domain)+'</b><small>'+(x.ticker?'$'+esc(x.ticker)+' · ':'')+ago(x.at)+'</small></div></a>').join('');
+      $('recentS').hidden=false;
+    }
+  }catch(e){}
+}
+const ago=ms=>{const s=Math.max(0,(Date.now()-Number(ms))/1000);if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+'m ago';if(s<86400)return Math.floor(s/3600)+'h ago';return Math.floor(s/86400)+'d ago'};
+stats();setInterval(stats,30000);
+</script>
+</body>
+</html>

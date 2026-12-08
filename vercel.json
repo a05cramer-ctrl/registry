@@ -1,0 +1,28 @@
+{
+  "buildCommand": "",
+  "installCommand": "",
+  "framework": null,
+  "functions": {
+    "api/crank.js": { "maxDuration": 60 },
+    "api/order.js": { "maxDuration": 60 },
+    "api/quote.js": { "maxDuration": 20 },
+    "api/refunds.js": { "maxDuration": 60 },
+    "api/rpc.js": { "maxDuration": 20 },
+    "api/search.js": { "maxDuration": 30 },
+    "api/site.js": { "maxDuration": 15 },
+    "api/stats.js": { "maxDuration": 20 },
+    "api/swap.js": { "maxDuration": 30 }
+  },
+  "rewrites": [
+    { "source": "/api/site/edit", "destination": "/api/site" },
+    {
+      "source": "/",
+      "missing": [{ "type": "host", "value": "(?:www\\.)?(?:useregistry\\.fun|registry\\.fun)|.*\\.vercel\\.app|localhost" }],
+      "destination": "/api/site"
+    }
+  ],
+  "headers": [
+    { "source": "/config.js", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
+    { "source": "/fonts/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }, { "key": "Access-Control-Allow-Origin", "value": "*" }] }
+  ]
+}

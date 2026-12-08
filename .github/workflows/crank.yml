@@ -1,0 +1,34 @@
+# REGISTRY: two scheduled jobs on the treasury, both safe to run again at any time.
+#   refunds  every 10 min  orders the registrar refused get their SOL sent back
+#   crank    hourly at :23 the service margin of finished orders buys $REGISTRY, which is burned;
+#                          SOL owed to unfinished orders and refunds is never spent
+# Repo settings -> Secrets and variables -> Actions:
+#   secret   CRON_SECRET   the same value as CRON_SECRET in Vercel
+#   variable SITE_URL      the live site, no trailing slash
+# Until both are set the jobs do nothing and pass.
+name: crank
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+    - cron: "23 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: crank
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      CRON_SECRET: ${{ secrets.CRON_SECRET }}
+    steps:
+      - name: Refunds
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$CRON_SECRET" ]; then echo "SITE_URL or CRON_SECRET is not set yet"; exit 0; fi
+          curl -sS --max-time 90 -X POST -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/refunds" | head -c 6000
+      - name: Buy and burn
+        if: github.event.schedule == '23 * * * *' || github.event_name == 'workflow_dispatch'
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$CRON_SECRET" ]; then echo "SITE_URL or CRON_SECRET is not set yet"; exit 0; fi
+          curl -sS --max-time 90 -X POST -H "Authorization: Bearer $CRON_SECRET" "$SITE_URL/api/crank" | head -c 6000
